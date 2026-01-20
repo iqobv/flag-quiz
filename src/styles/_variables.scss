@@ -1,0 +1,14 @@
+$button-variants: (
+	'primary': (
+		'bg': var(--btn-bg-primary),
+		'color': var(--btn-color-primary),
+		'border': transparent,
+		'bg-hover': var(--btn-bg-primary-hover),
+	),
+	'secondary': (
+		'bg': var(--btn-bg-secondary),
+		'color': var(--btn-color-secondary),
+		'border': transparent,
+		'bg-hover': var(--btn-bg-secondary-hover),
+	),
+);
