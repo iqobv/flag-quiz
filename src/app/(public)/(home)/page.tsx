@@ -1,3 +1,9 @@
+import { Quiz } from '@/components/quiz';
+
 export default function HomePage() {
-	return <div></div>;
+	return (
+		<div>
+			<Quiz />
+		</div>
+	);
 }
