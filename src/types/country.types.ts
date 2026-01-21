@@ -10,4 +10,5 @@ export interface ICountry {
 		nativeName: { [key: string]: { official: string; common: string } };
 	};
 	region: string;
+	unMember: boolean;
 }

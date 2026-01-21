@@ -1,17 +1,30 @@
+import { REGIONS } from '@/constants';
 import { ICountry } from '@/types';
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 
-export async function GET() {
+export async function GET(request: NextRequest) {
 	try {
+		const region = request.nextUrl.searchParams.get('region');
+
 		const response = await fetch(
-			'https://restcountries.com/v3.1/all?fields=name,flags,region',
+			'https://restcountries.com/v3.1/all?fields=name,flags,region,unMember',
 		);
 		const allCountries = await response.json();
 
-		const shuffled = allCountries.sort(() => 0.5 - Math.random());
+		let filteredCountries: ICountry[] = allCountries.filter(
+			(c: ICountry) => c.unMember,
+		);
+
+		if (region && region.toLowerCase() !== REGIONS.WORLD.toLowerCase()) {
+			filteredCountries = allCountries.filter(
+				(c: ICountry) => c.region.toLowerCase() === region.toLowerCase(),
+			);
+		}
+
+		const shuffled = filteredCountries.sort(() => 0.5 - Math.random());
 
 		const quiz = shuffled.map((country: ICountry) => {
-			let distractors = allCountries
+			let distractors = filteredCountries
 				.filter(
 					(c: ICountry) =>
 						c.region === country.region &&
@@ -21,7 +34,7 @@ export async function GET() {
 				.slice(0, 3);
 
 			if (distractors.length < 3) {
-				distractors = allCountries
+				distractors = filteredCountries
 					.filter((c: ICountry) => c.name.common !== country.name.common)
 					.sort(() => 0.5 - Math.random())
 					.slice(0, 3);

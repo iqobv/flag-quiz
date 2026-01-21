@@ -29,7 +29,7 @@ export const useQuizStore = create<QuizStoreType>((set) => ({
 	quizEnded: false,
 	currentQuestionIndex: 0,
 	score: 0,
-	totalQuestions: 10,
+	totalQuestions: 0,
 	quizData: null,
 	isLoading: false,
 	startTime: 0,

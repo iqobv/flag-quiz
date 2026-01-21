@@ -1,0 +1,26 @@
+.quiz-result-card {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	background-color: var(--card-bg);
+	border: 1px solid var(--card-border);
+	border-radius: 8px;
+	padding: 16px;
+
+	&__header {
+		display: flex;
+		flex-direction: row;
+		gap: 4px;
+		align-items: center;
+	}
+
+	&__title {
+		font-size: 1.1rem;
+		font-weight: 500;
+	}
+
+	&__value {
+		font-size: 1.3rem;
+		font-weight: 700;
+	}
+}

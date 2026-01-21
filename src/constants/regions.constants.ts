@@ -1,0 +1,8 @@
+export const REGIONS = {
+	WORLD: 'WORLD',
+	AMERICAS: 'AMERICAS',
+	ASIA: 'ASIA',
+	EUROPE: 'EUROPE',
+	OCEANIA: 'OCEANIA',
+	AFRICA: 'AFRICA',
+};

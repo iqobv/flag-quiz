@@ -1,9 +1,13 @@
 .quiz {
-	max-width: 1200px;
+	max-width: 800px;
 	width: 100%;
 	margin: 0 auto;
 	padding: 20px;
 	display: flex;
 	flex-direction: column;
+	justify-content: center;
+	align-items: center;
 	min-height: 100vh;
+	min-height: 100dvh;
+	background-color: var(--background-alt);
 }

@@ -1,0 +1,29 @@
+.quiz-result-score {
+	position: relative;
+
+	&__text {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		font-size: 20px;
+		font-weight: bold;
+		font-size: 1.2rem;
+		white-space: nowrap;
+	}
+
+	&__progress-bg {
+		fill: none;
+		stroke: var(--progress-bg);
+		stroke-width: 10px;
+	}
+
+	&__progress-bar {
+		fill: none;
+		stroke: var(--progress-bar);
+		stroke-width: 10px;
+		transform: rotate(-90deg);
+		transform-origin: 50% 50%;
+		transition: stroke-dashoffset 0.5s linear;
+	}
+}

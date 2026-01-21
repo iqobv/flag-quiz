@@ -1,8 +1,10 @@
 'use client';
 
+import { SkeletonLoader } from '@/components/ui';
 import { useQuizStore } from '@/store';
 import { IQuiz, IQuizOption } from '@/types';
 import Image from 'next/image';
+import { useState } from 'react';
 import styles from './QuizGameItem.module.scss';
 import QuizGameItemButton from './QuizGameItemButton/QuizGameItemButton';
 
@@ -19,6 +21,7 @@ const QuizGameItem = ({
 	setSelectedOption,
 	setShowNextButton,
 }: QuizGameItemProps) => {
+	const [isLoaded, setIsLoaded] = useState(false);
 	const incrementScore = useQuizStore((state) => state.incrementScore);
 
 	const handleSelectOption = (option: IQuizOption) => {
@@ -31,16 +34,33 @@ const QuizGameItem = ({
 	};
 
 	return (
-		<div className={styles['quiz-game-item']}>
+		<div className={styles['quiz-game-item']} key={currentQuestion.flag}>
 			<div className={styles['quiz-game-item__flag-container']}>
+				<div
+					className={styles['quiz-game-item__skeleton-wrapper']}
+					style={{ display: isLoaded ? 'none' : 'flex' }}
+				>
+					<SkeletonLoader width={320} height={230} />
+				</div>
+
 				<Image
 					src={currentQuestion.flag}
-					className={styles['quiz-game-item__flag']}
+					key={currentQuestion.flag}
+					className={`${styles['quiz-game-item__flag']} ${
+						isLoaded ? styles['quiz-game-item__flag--loaded'] : ''
+					}`}
 					alt="Flag"
-					width={300}
-					height={200}
+					fill
+					priority
+					sizes="300px"
+					onLoad={(event) => {
+						if (event.currentTarget.naturalWidth !== 0) {
+							setIsLoaded(true);
+						}
+					}}
 				/>
 			</div>
+
 			<div className={styles['quiz-game-item__options']}>
 				{currentQuestion.options.map((option) => (
 					<QuizGameItemButton
